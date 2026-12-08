@@ -1,119 +1,65 @@
-# Meedobeedo v2.0
+# Email System Worktree
 
-## What This Is
+**Branch:** `feature/email`
+**Parent doc:** See `/home/alanzhang/valentinesday/CLAUDE.md` for project overview
 
-A private digital world for exactly 2 people (Meedo and Beedo). This is a relationship website - think of it like a private social network, game platform, and utility app combined, but exclusively for a couple.
+## Your Mission
 
-**The vibe:** Clean modern UI (shadcn-style) with hand-drawn crayon illustrations. The contrast IS the joke - sophisticated infrastructure built by 2.3 year olds who understand epsilon but not the number 3.
+Set up the email notification system for Meedobeedo using Resend.
 
-## Core Principles
-
-1. **Private by default** - Only 2 whitelisted emails can access this. Everyone else gets rejected.
-2. **Fun over function** - If it's not fun or cute, question if we need it.
-3. **Simple > clever** - It's a 2-person site. Don't over-engineer.
-4. **The characters matter** - Meedo and Beedo are the heart of this. They should be everywhere.
-
-## The Lore
-
-- **Meedo** - The loving, playful one (him)
-- **Beedo** - Baby Meedo, mischievous with a bow (her)
-- **Mod** - Their god (like God but with an M). Wishes go to Mod.
-- **MTO/BTO** - Meedo/Beedo Time Off. Like PTO but for the relationship when traveling.
-- **Meedo Coins** - Currency earned through games, spent in shop
-
-## Features (v2.0)
-
-| Feature | Description |
-|---------|-------------|
-| **Auth** | Google OAuth + whitelist (2 emails only) + password gate |
-| **Photos** | Upload, gallery, slideshow mode |
-| **Sticker Board** | Whiteboard with draggable Meedo/Beedo stickers |
-| **Calendar** | Full Google Calendar sync, MTO/BTO, hangout schedule |
-| **Wishing Well** | Requests to Mod, status tracking |
-| **Coupons** | Both create, both redeem |
-| **Mini Games** | Spelling Mee, Memory, Tap the Beedo, Slot Machine |
-| **Shop** | Buy coupons + real rewards with Meedo Coins |
-| **Food Picker** | Weighted random restaurant picker |
-| **Engagement** | Newsletter, badges, news ticker, countdowns |
-
-## Tech Stack
-
-- **Framework:** Next.js 14+ (App Router)
-- **Styling:** Tailwind CSS + shadcn/ui components
-- **Animation:** Framer Motion
-- **Database:** Supabase (PostgreSQL + Auth + Storage)
-- **Email:** Resend or SendGrid
-- **Calendar:** Google Calendar API
-
-## Design Direction
-
-### UI Components
-- Clean, modern, proper spacing
-- shadcn/ui as the component foundation
-- Consistent typography hierarchy
-- Smooth animations
-
-### Illustrations
-- Black and white Meedo/Beedo characters
-- Hand-drawn, crayon/construction paper aesthetic
-- Characters in various poses and expressions
-- Wobbly borders, texture accents where appropriate
-
-### Colors
-- Primary: Black & White (matching characters)
-- Accents: Soft pastels (TBD)
-- Background: Clean white or very light gray
-
-## Project Structure
+## Key Files to Create
 
 ```
-valentinesday/
-├── src/
-│   ├── app/           # Next.js app router pages
-│   ├── components/    # React components
-│   │   ├── ui/        # shadcn components
-│   │   └── ...        # feature components
-│   ├── lib/           # Utilities, supabase client
-│   └── types/         # TypeScript types
-├── public/
-│   ├── stickers/      # Meedo/Beedo SVG stickers
-│   ├── badges/        # Achievement badge icons
-│   └── fonts/         # Custom fonts (carrots, cheeky)
-├── docs/
-│   └── plans/         # Design docs, specs
-└── .worktrees/        # Isolated feature branches
+src/
+├── lib/
+│   └── email.ts           # Resend client + send helpers
+├── emails/
+│   ├── templates/
+│   │   ├── wish-submitted.tsx    # New wish notification
+│   │   ├── wish-granted.tsx      # Wish status update
+│   │   ├── coupon-redeemed.tsx   # Coupon redemption alert
+│   │   ├── reward-purchased.tsx  # Shop purchase confirmation
+│   │   ├── miss-you.tsx          # "Beedo misses you" reminder
+│   │   └── weekly-digest.tsx     # Weekly newsletter
+│   └── index.ts           # Export all templates
+├── app/
+│   └── api/
+│       └── email/
+│           └── send/
+│               └── route.ts   # API endpoint for sending emails
 ```
 
-## Worktree Development
+## Email Types
 
-Each feature is developed in isolation using git worktrees:
+1. **Transactional:**
+   - Wish submitted (notify admin)
+   - Wish granted/denied (notify wisher)
+   - Coupon redeemed (notify creator)
+   - Reward purchased (confirmation)
 
-| Worktree | Branch | Purpose |
-|----------|--------|---------|
-| `.worktrees/design-system` | `feature/design-system` | Components, styles, stickers |
-| `.worktrees/database` | `feature/database` | Supabase schema, types |
-| `.worktrees/auth` | `feature/auth` | Google OAuth, whitelist, password |
-| (more to come) | | |
+2. **Engagement:**
+   - "Beedo misses you" (3+ days no visit)
+   - Weekly digest
 
-**Full design doc:** `docs/plans/2026-02-01-meedobeedo-v2-design.md`
+## Copy Guidelines
 
-## For Agents Working on This Project
+Emails should feel personal and fun, not corporate:
+- "Psst... someone made a wish to Mod"
+- "Your wish has been granted!"
+- "Beedo is getting lonely... it's been 3 days"
+- Use Meedo/Beedo terminology
 
-1. **Read the design doc** before starting work
-2. **Stay in your worktree** - don't modify files outside your scope
-3. **Commit your work** when done, but don't push
-4. **Keep it simple** - remember it's just 2 users
-5. **Match the vibe** - clean UI, cute illustrations, fun copy
+## Environment Variables
 
-## Communication Style
+```env
+RESEND_API_KEY=
+EMAIL_FROM=noreply@yourdomain.com
+ADMIN_EMAIL=        # Where admin notifications go
+```
 
-The site should feel like it was built by Meedo for Beedo with love. Copy should be:
-- Playful and cute
-- Reference the lore (Mod, MTO/BTO, etc.)
-- Not corporate or generic
-- Occasionally funny
+## Remember
 
-Examples:
-- "This nation is closed to outsiders" (rejection page)
-- "Wish upon Mod" (wishing well)
-- "Beedo Time Off requested" (calendar)
+- Use React Email for templates (comes with Resend)
+- Keep emails simple and mobile-friendly
+- Include Meedo/Beedo branding where possible
+- Test with Resend's preview feature
